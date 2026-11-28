@@ -1,0 +1,215 @@
+\documentclass[12pt,letterpaper,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Sparse certificates for non-three-colorability and the minimum degree of critical graphs},pdfauthor={Ethan Yang},pdfsubject={Erdos Problem 1032}}
+\pagestyle{plain}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip18\p@\relax
+  \large\bfseries\uppercasenonmath\@title\@title\end{center}}
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\fontsize{10}{12}\selectfont\raggedright\setlength{\itemsep}{2pt}}
+\makeatother
+\title[Sparse certificates for non-three-colorability]{Sparse certificates for non-three-colorability and the minimum degree of critical graphs}
+\author{Ethan Yang}
+\address{Ethan Yang}
+\email{ethn@umich.edu}
+
+\begin{document}
+\begin{abstract}
+We prove that the minimum degree of an edge-critical four-chromatic graph is $o(n)$ as its order $n$ tends to infinity, answering Erd\H{o}s problem 1032 in the negative. The main step is a sparse-certificate theorem: a graph of minimum degree at least $\eps n$ that is not three-colorable contains a non-three-colorable spanning subgraph with at most $C_\eps n$ edges. Two-element color lists are encoded by Boolean clauses. If a partial coloring cannot be completed, a contradiction involving at most two default choices forces a branching step with a definite drop in a domain-size potential. The resulting bounded-depth tree has a certificate consisting of only $O_\eps(n)$ original edges. Edge-criticality then forces this certificate to contain every edge. Conjectures.io verified and approved a Lean 4 formalization of the exact negation of the published formal statement.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\section{The question and the argument}
+All graphs in this paper are finite, simple and undirected. Write $n=|V(G)|$, $e(G)=|E(G)|$, and $\delta(G)$ for their order, size and minimum degree. A proper three-coloring is a function $V(G)\to\{1,2,3\}$ taking different values at adjacent vertices. We call $G$ four-critical if
+\begin{equation}\label{eq:critical}
+\chi(G)=4,\qquad \chi(G-e)=3\quad\text{for every }e\in E(G).
+\end{equation}
+Here $G-e$ keeps the entire vertex set and removes only the edge $e$.
+
+Erd\H{o}s asked whether arbitrarily large four-critical graphs can have minimum degree proportional to their order. See \cite[p.~341]{erdos} and Bloom's problem 1032 \cite{bloom}. The question asks for one fixed positive proportionality constant and arbitrarily large orders. We prove the following uniform negation.
+
+\begin{theorem}\label{thm:main}
+For every $\eps>0$, there is $N_\eps$ such that every four-critical graph $G$ of order $n\ge N_\eps$ satisfies $\delta(G)<\eps n$.
+\end{theorem}
+
+In particular, along any sequence of four-critical graphs whose orders tend to infinity, $\delta(G)/|V(G)|\to 0$. Constructions with minimum degree of order $n^{1/3}$ are recorded in the problem's historical references \cite{simonovits,toft,bloom}.
+
+The proof centers on a statement that does not require criticality. Large minimum degree makes a failure of three-colorability certifiable by only linearly many edges. For a four-critical graph such a certificate must contain every edge. The degree-sum formula then rules out positive linear minimum degree at unbounded orders.
+
+A natural reduction is to precolor a dominating set $D$. Every remaining vertex then has at most two available colors, and the resulting Boolean formula has a small contradiction certificate. The difficulty is that a separate certificate may be needed for every precoloring of $D$. Taking their union incurs up to $3^{|D|}$ pieces. Even a bound $|D|=O_\eps(\log n)$ does not, by itself, give a linear certificate with a coefficient independent of $n$.
+
+We replace this initial enumeration by a branching process with a uniform progress bound. A vertex with all three colors available has at most one color making little immediate progress. When each such vertex has a default, the obstruction to using all defaults is already witnessed by defaults at at most two vertices. A small edge support rules out that joint choice. Every remaining branch then removes at least $\lfloor\delta(G)/2\rfloor$ available colors. The potential starts at $2n$, so the depth is bounded in terms of $n/\delta(G)$. Sections~\ref{sec:2sat}--\ref{sec:global} establish this process and show that its local edge supports assemble into the required certificate.
+
+\section{Sparse certificates and the criticality deduction}
+For a nonnegative integer $b$, define
+\begin{equation}\label{eq:tree}
+T(0)=0,\qquad T(b+1)=1+9T(b).
+\end{equation}
+Thus $T(b)=(9^b-1)/8$. This bound counts a tree with at most nine children at each node and at most $b$ nodes on a root-to-leaf path.
+
+\begin{theorem}[Sparse certificate]\label{thm:sparse}
+Let $G$ have $n$ vertices and minimum degree at least an integer $d\ge 2$. Set $k=\lfloor d/2\rfloor$. If $G$ is not three-colorable and $b\in\mathbb N$ satisfies $2n<bk$, then $G$ has a non-three-colorable spanning subgraph $H$ with $e(H)\le 10nT(b)$.
+\end{theorem}
+
+\begin{lemma}\label{lem:critical}
+If $G$ is four-critical, every non-three-colorable spanning subgraph of $G$ has all the edges of $G$.
+\end{lemma}
+\begin{proof}
+If such a subgraph omitted $e\in E(G)$, a proper three-coloring of $G-e$ would restrict to a proper three-coloring of the subgraph, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:order}
+Let $\eps>0$, and put $b_\eps=\lfloor6/\eps\rfloor+1$. Every four-critical graph with $\delta(G)\ge\eps n$ satisfies
+\begin{equation}
+ n\le \frac{20T(b_\eps)}{\eps}=\frac{5}{2\eps}(9^{b_\eps}-1).
+\end{equation}
+Consequently Theorem~\ref{thm:main} holds.
+\end{corollary}
+\begin{proof}
+The hypotheses give $n>0$ and $\delta(G)>0$. If $\delta(G)=1$, then $n\le 1/\eps$, which is stronger than the stated bound. Otherwise put $d=\delta(G)\ge 2$ and $k=\lfloor d/2\rfloor$. Since $d\le3k$ and $\eps b_\eps>6$, we have $6n<\eps b_\eps n\le b_\eps d\le3b_\eps k$. Apply Theorem~\ref{thm:sparse}. Lemma~\ref{lem:critical} gives $e(G)\le10nT(b_\eps)$. Therefore $\eps n\le \delta(G)\le 2e(G)/n\le20T(b_\eps)$. Choosing an integer strictly greater than $20T(b_\eps)/\eps$ proves Theorem~\ref{thm:main}.
+\end{proof}
+
+The constants are bookkeeping bounds. Both $b_\eps$ and $T(b_\eps)$ depend only on $\eps$.
+
+\section{Two-list colorings have small obstructions}\label{sec:2sat}
+A literal is a Boolean variable or its negation. A two-clause formula is a conjunction of clauses $a\lor b$. Repetitions encode a unit clause.
+
+\begin{lemma}\label{lem:2sat}
+Let $F$ be a two-clause formula on $t\ge1$ variables.
+\begin{enumerate}
+\item If $F$ is unsatisfiable, an unsatisfiable subformula uses at most $4t$ clauses.
+\item If $F$ is satisfiable but becomes unsatisfiable after adjoining a finite set $U$ of unit literals, then one or two members of $U$ already make it unsatisfiable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The implication graph has $2t$ literal vertices. A clause $a\lor b$ gives arrows $\neg a\to b$ and $\neg b\to a$. Thus every implication path has a contraposed reverse path. A formula is unsatisfiable precisely when some $x$ and $\neg x$ lie in the same strongly connected component.
+
+One direction follows by propagating truth along the two paths. For the other, contract the components and choose a topological ordering. Set a literal to true exactly when its component occurs later than the component of its negation. If an arrow had true source and false target, it and its contraposed arrow would contradict that ordering. This gives a satisfying assignment.
+
+If $F$ is unsatisfiable, take simple paths from $x$ to $\neg x$ and back. Each uses at most $2t-1$ arrows. Keeping a supporting clause for every arrow gives an unsatisfiable subformula of fewer than $4t$ clauses.
+
+For the second assertion, take the reachability closure $R$ of the units in the implication graph of $F$. If $R$ contains $x$ and $\neg x$, there are $p,q\in U$ with $p\leadsto x$ and $q\leadsto\neg x$. Contraposition gives $x\leadsto\neg q$, so adjoining $p,q$ makes $F$ unsatisfiable. If $R$ is consistent, it is forward closed and its negation is backward closed. Order the negated components first, the components of $R$ last, and the other components between them. The preceding assignment procedure then satisfies $F$ and all of $U$, a contradiction.
+\end{proof}
+
+For a graph whose vertices have prescribed two-element lists from $\{1,2,3\}$, use one Boolean variable per vertex to select its listed color. An edge forbids the endpoints from choosing any common color and gives at most two binary clauses. Each clause is supported by one original graph edge. Prescribing a color at a further adjacent vertex gives either no constraint or a unit clause, also supported by one original edge.
+
+An unsatisfiable two-list problem on $t$ vertices has an obstruction supported by at most $4t$ graph edges. If it is initially satisfiable but fixed colors outside it make it unsatisfiable, colors at at most two outside vertices suffice for that contradiction. A sparse core of the resulting formula needs at most $4t$ internal supporting edges. Keeping the one or two external edges for the selected units gives the safe bound $4t+2$.
+
+\section{A local branching step with a sparse support}
+Fix a graph $G$ that is not three-colorable. Throughout the construction, neighbor sets and degrees refer to this original graph. A state $\rho$ assigns colors to some vertices. A full coloring extends $\rho$ if it agrees with every assigned value. For an unassigned vertex, its available list consists of colors absent from its assigned neighbors. For an assigned vertex, its domain is its assigned singleton. Define the nonnegative integer potential
+\begin{equation}\label{eq:potential}
+ r(\rho)=\sum_{v\in V(G)}\max\{|\dom_\rho(v)|-1,0\}.
+\end{equation}
+The empty state has potential $2n$. Assigning further values never increases it: an assigned domain becomes a singleton and every unassigned domain can only shrink. The truncation at zero accounts for an empty domain.
+
+\subsection{Propagation and its edge witnesses}
+Repeatedly assign the unique available color to any unassigned vertex whose list is a singleton. Stop at a conflict or when no such vertex remains. There are at most $n$ assignments. Each forced color is witnessed by two edges to earlier assigned neighbors of different colors. Retain those edges in the order the assignments were made. At most $2n$ edges suffice to ensure that every coloring extending the incoming state and proper on these edges reproduces all forced values.
+
+A conflict has a small witness: either an edge has equally colored endpoints, or an unassigned vertex has neighbors of all three colors. The latter uses three edges. Retaining that witness together with the forcing edges yields a terminal certificate.
+
+If there is no conflict, call the propagated state $\sigma$ and put
+\[
+ R=\{v\text{ unassigned}:|\dom_\sigma(v)|=2\},\qquad
+ S=\{v\text{ unassigned}:|\dom_\sigma(v)|=3\}.
+\]
+For each vertex of $R$, retain one edge to an assigned neighbor of its missing color. These at most $n$ additional edges force any proper extension to use the specified two-element lists. A vertex of $S$ has no assigned neighbor, so all its neighbors are unassigned and have domains of size at least two.
+
+\subsection{Hard colors and default colors}
+Assume $\delta(G)\ge d\ge2$ and set $k=\lfloor d/2\rfloor$. For $v\in S$ and $c\in\{1,2,3\}$, write
+\[
+ f_v(c)=|\{w\in N_G(v):c\in\dom_\sigma(w)\}|.
+\]
+Every neighbor domain contains at least one of any two different colors. Consequently, for $c\ne c'$,
+\begin{equation}
+ f_v(c)+f_v(c')\ge \deg_G(v)\ge d.
+\end{equation}
+Call $c$ hard at $v$ when $f_v(c)\ge k$. There is at most one nonhard color: two would have total frequency at most $2k-2<d$. If there is a nonhard color, call it the default at $v$. For example, if every neighbor of $v$ has list $\{1,2\}$, color $3$ has frequency zero and is the default, while colors $1$ and $2$ are hard. Choosing the default creates no immediate neighbor-domain reduction. Defaults cannot simply be discarded, since a coloring of a smaller retained edge set may use them.
+
+\begin{lemma}[Local certificate step]\label{lem:local}
+For every state $\rho$ there are a set $E_\rho\subseteq E(G)$ of at most $10n$ edges and states $\rho_1,\ldots,\rho_q$, with $q\le9$, such that
+\begin{align}
+ r(\rho_i)+k&\le r(\rho) \qquad (1\le i\le q),\label{eq:drop}\\
+ f\text{ extends }\rho\text{ and is proper on }E_\rho
+ &\implies f\text{ extends some }\rho_i.\label{eq:routing}
+\end{align}
+An empty family of children is allowed. It asserts that no such $f$ exists.
+\end{lemma}
+\begin{proof}
+Propagate as above. If a conflict occurs, retain its witness and the forcing edges and take no children. This uses at most $2n+3$ edges. Otherwise consider the two-list formula on $G[R]$. If it is unsatisfiable, keep a core using at most $4|R|$ supporting edges, together with the forcing and list-reason edges, and again take no children.
+
+Suppose the two-list formula is satisfiable. If some $v\in S$ has all three colors hard, take its three assignments as children. Every full extension takes one of them. The forcing edges suffice to route an extension through the propagated state.
+
+In the remaining case every $v\in S$ has a default $a_v$. If two adjacent vertices of $S$ have equal defaults, keep that edge and branch on those two vertices, excluding the joint default assignment. Otherwise all defaults properly color $G[S]$. Assigning them imposes unit clauses on the formula on $R$. These units must make that formula unsatisfiable: a satisfying assignment would combine with the defaults and $\sigma$ to give a proper three-coloring of $G$. By Lemma~\ref{lem:2sat}, units from at most two originating vertices $a,b\in S$ suffice. Retain their one or two unit-supporting edges and an internal contradiction core. Branch on the colors at $a,b$, excluding their joint defaults. If $a=b$, branch just on that one vertex. If $S$ were empty, satisfiability of the formula on $R$ itself would color $G$.
+
+There are at most nine children. A nonexcluded assignment uses a hard color at at least one selected vertex, since there is at most one nonhard choice per vertex. It remains to justify the potential drop and the sparse routing statement.
+
+\emph{Potential drop.} Let $v$ be selected with hard value $c$. There are at least $k$ different neighbors $w$ whose old domains contain $c$. Each has old domain size at least two. If $w$ remains unassigned, its new domain excludes $c$, and its contribution to \eqref{eq:potential} drops by at least one. If $w$ is the other selected vertex, its new domain is a singleton, so its contribution also drops by at least one, regardless of whether the chosen values conflict. The other contributions cannot increase. Thus the simultaneous assignment decreases potential by at least $k$. Earlier propagation cannot increase potential, giving \eqref{eq:drop}.
+
+\emph{Sparse routing.} Any coloring proper on the retained forcing edges and extending $\rho$ must reproduce the propagated assignments in order. The retained list-reason edges put its $R$ values in the specified lists. A retained default blocker therefore prevents the excluded joint default, and the colors on the selected vertices choose one of the remaining children. This proves \eqref{eq:routing} on the retained edges alone.
+
+The largest support uses at most $2n+n+4|R|+2\le 7n+2\le10n$ edges. The conflict case is smaller. A non-three-colorable graph has $n\ge4$, so all the displayed bounds apply. Every retained edge is an original edge of $G$.
+\end{proof}
+
+\section{From local steps to a global certificate}\label{sec:global}
+The last step is a finite induction. Local steps reason in $G$, but the eventual certificate must work without all of $G$'s edges.
+
+\begin{lemma}\label{lem:global}
+If $r(\rho)<bk$, there is $E\subseteq E(G)$ with $|E|\le10nT(b)$ such that no coloring extending $\rho$ is proper on $E$.
+\end{lemma}
+\begin{proof}
+Induct on $b$. The case $b=0$ has impossible hypothesis $r(\rho)<0$. For budget $b+1$, take the support $E_\rho$ and children from Lemma~\ref{lem:local}. For every child, \eqref{eq:drop} gives $r(\rho_i)+k\le r(\rho)<(b+1)k$, so $r(\rho_i)<bk$. Choose the induction certificate $E_i$ for that child and set $E=E_\rho\cup\bigcup_{i=1}^q E_i$. Then
+\[
+ |E|\le 10n+q\,10nT(b)\le10n(1+9T(b))=10nT(b+1).
+\]
+If a coloring extending $\rho$ were proper on $E$, it would be proper on $E_\rho$ and hence extend some child by \eqref{eq:routing}. It would also be proper on that child's certificate, contrary to induction. This reasoning includes the case of no children.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Use the empty state, whose potential is $2n<bk$, and apply Lemma~\ref{lem:global}. The spanning graph with the resulting edge set has no proper three-coloring and has at most $10nT(b)$ edges.
+\end{proof}
+
+The distinction between a small branching tree and a small graph obstruction is essential. A search could consult many edges to choose a branch. Here, \eqref{eq:routing} records why a coloring of the retained edges must actually follow one of its children. The forcing and list-reason edges are what make that statement survive the deletion of all other edges.
+
+\section{Formalization}
+Theorem~\ref{thm:main} has been formalized in Lean 4 \cite{lean}, using Mathlib \cite{mathlib}. The formal statement supplied through the Formal Conjectures infrastructure \cite{formal} asks for a fixed $\eps>0$ and arbitrarily large finite simple graphs satisfying \eqref{eq:critical} and $\deg(v)\ge\eps n$ at every vertex. The checked formal theorem is its negation, so its quantifiers agree with Theorem~\ref{thm:main}.
+
+The formal proof follows the argument given here: two-list obstructions, singleton propagation, the hard-color branching step, the finite-tree certificate, and the criticality deduction. It uses the integer threshold $\lfloor d/2\rfloor$ and the recurrence \eqref{eq:tree}. The explicit order bound in Corollary~\ref{cor:order} is an elementary consequence of those formal bounds.
+
+The submitted proof passed Conjectures.io's production verifier on October 24, 2026, and the platform's review approved the result on October 26, 2026 \cite{verification}. The public record includes the Lean source and reports exact target agreement and kernel acceptance with the standard axioms of propositional extensionality, classical choice and quotient soundness.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with mathematical discovery, review, Lean formalization and preparation of this manuscript. The author thanks the contributors to Lean, Mathlib and Formal Conjectures for their tools, libraries and formal statements, Thomas Bloom for the Erd\H{o}s Problems catalogue, and Conjectures.io for the verification infrastructure.
+
+\begin{thebibliography}{8}
+\bibitem{erdos}
+P.~Erd\H{o}s, \emph{Some of my favorite solved and unsolved problems in graph theory}, Quaestiones Mathematicae \textbf{16} (1993), no.~3, 333--350. \href{https://doi.org/10.1080/16073606.1993.9631741}{doi:10.1080/16073606.1993.9631741}.
+\bibitem{bloom}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#1032}, Erd\H{o}s Problems catalogue. \url{https://www.erdosproblems.com/1032}.
+\bibitem{simonovits}
+M.~Simonovits, \emph{On colour-critical graphs}, Studia Scientiarum Mathematicarum Hungarica \textbf{7} (1972), 67--81.
+\bibitem{toft}
+B.~Toft, \emph{Two theorems on critical 4-chromatic graphs}, Studia Scientiarum Mathematicarum Hungarica \textbf{7} (1972), 83--89.
+\bibitem{formal}
+The Formal Conjectures contributors, \emph{Formal Conjectures}. \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction---CADE 28, Lecture Notes in Computer Science \textbf{12699} (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{verification}
+Conjectures.io, \emph{Erdos Critical Minimum Degree}, \href{https://conjectures.io/results/e76a593e-d1f7-4946-b724-a86f2b8ec5f8}{public verification and review record}, October 2026.
+\end{thebibliography}
+\end{document}
