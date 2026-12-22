@@ -24,11 +24,9 @@ After singleton propagation, each uncolored vertex has a list of size two or thr
 
 In the diagram, two default choices impose unit literals $p$ and $q$. The implication path from $p$ to $\neg q$ shows why they cannot both hold. Keeping the edges that impose the units and support the path rules out this joint choice.
 
-To measure progress, count the choices left beyond the first at each vertex. For a partial coloring $\rho$, the total is
+For a partial coloring ρ, let <i>D</i><sub>ρ</sub>(<i>v</i>) be the set of colors still available at vertex <i>v</i>. An assigned vertex keeps only its assigned color. To measure progress, count the choices beyond the first at each vertex and add them up.
 
-$$
-r(\rho) = \sum_{v} \max\left(\lvert\operatorname{dom}_{\rho}(v)\rvert - 1, 0\right).
-$$
+<p align="center"><i>r</i>(ρ) = ∑<sub>v</sub> max(0, |<i>D</i><sub>ρ</sub>(<i>v</i>)| − 1)</p>
 
 This potential starts at $2n$. Each surviving branch uses a hard color and lowers the potential by at least $\lfloor d/2\rfloor$, where $d$ is the minimum degree. Since each node has at most nine children, the size of the tree is bounded in terms of $\varepsilon$ alone. Together the local certificates use $O_{\varepsilon}(n)$ edges.
 
