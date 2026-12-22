@@ -22,7 +22,15 @@ After singleton propagation, each uncolored vertex has a list of size two or thr
 
 ![Two default choices impose unit literals p and q. A path from p to ¬q blocks the joint choice, and every surviving branch reduces the potential by at least floor(d/2).](assets/default-obstruction.svg)
 
-In the illustrated case, two defaults impose unit literals $p$ and $q$ on a satisfiable two-list formula. An implication path from $p$ to $\neg q$ certifies their incompatibility. Retaining the edges that impose the units and support the path rules out the joint default. Each surviving branch uses a hard color and decreases the potential $r(\rho)=\sum_v\max\{|\operatorname{dom}_\rho(v)|-1,0\}$ by at least $\lfloor d/2\rfloor$. The potential starts at $2n$, and there are at most nine children per node. This gives a tree whose size is bounded in terms of $\varepsilon$, so the union of its local edge supports has $O_\varepsilon(n)$ edges.
+In the diagram, two default choices impose unit literals $p$ and $q$. The implication path from $p$ to $\neg q$ shows why they cannot both hold. Keeping the edges that impose the units and support the path rules out this joint choice.
+
+To measure progress, count the choices left beyond the first at each vertex. For a partial coloring $\rho$, the total is
+
+$$
+r(\rho) = \sum_{v} \max\left(\lvert\operatorname{dom}_{\rho}(v)\rvert - 1, 0\right).
+$$
+
+This potential starts at $2n$. Each surviving branch uses a hard color and lowers the potential by at least $\lfloor d/2\rfloor$, where $d$ is the minimum degree. Since each node has at most nine children, the size of the tree is bounded in terms of $\varepsilon$ alone. Together the local certificates use $O_{\varepsilon}(n)$ edges.
 
 ## Formal verification
 
