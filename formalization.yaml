@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "Erdős problem 1032 and sparse certificates for non-three-colorability"
+  description: >-
+    An edge-critical four-chromatic graph needs four colors, but removing any
+    one edge leaves a three-colorable graph. Can such graphs have minimum
+    degree at least a fixed positive fraction of their order for arbitrarily
+    large orders? We give a negative answer. For graphs above that degree
+    threshold, failure of three-colorability has a spanning witness with
+    a linear number of edges, with a constant depending only on the threshold. Edge criticality
+    forces the witness to contain every edge. The resulting linear edge bound
+    rules out linear minimum degree for large graphs.
+  authors: [Ethan Yang]
+  responsible_maintainers: [Ethan Yang]
+  license: Apache-2.0
+sources:
+  - title: "Sparse certificates for non-three-colorability and the minimum degree of critical graphs"
+    authors: [Ethan Yang]
+    type: paper
+    id: https://github.com/ethn-y/erdos-1032/blob/a48545dbd9a88fc9f4147030fd3b69903e4e67ec/paper/Erdos-1032-Sparse-Coloring-Certificates.pdf
+    location: Theorem 1.1
+    relationship: formalizes
+    note: The same development produced the Lean proof and the accompanying exposition.
+    author_endorsement: participated
+  - title: "Erdős problem 1032"
+    id: https://www.erdosproblems.com/1032
+    type: other
+    relationship: background
+    contributors:
+      - name: Paul Erdős
+        role: problem-proposer
+related_formalizations:
+  - id: https://github.com/ethn-y/erdos-1032/tree/a48545dbd9a88fc9f4147030fd3b69903e4e67ec
+    relationship: builds-on
+    note: >-
+      The present version packages my original proof for comparison. Conjectures.io
+      checked the submitted proof on 24 October 2026 and approved it on 26 October
+      under result e76a593e-d1f7-4946-b724-a86f2b8ec5f8. These dates describe the
+      original verification, not a Palomar review or a claim of priority.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1032.lean
+    relationship: other
+    note: >-
+      The original task used a statement from the Conjectures.io audit bundle,
+      reproduced with attribution in Statement.lean. The current Formal Conjectures
+      file also requires vertex criticality. This proof rules out the larger
+      class defined by the edge condition alone.
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15]
+status:
+  scope: "The main four-color problem. No conclusion about the five-color variant."
+  main_results:
+    - declaration: Erdos1032Palomar.result
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.1 Sol"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Ethan Yang built and ran the workflow that selected problems, allocated
+        parallel attempts, consolidated results, and coordinated formalization
+        and submission. AI agents contributed to mathematical discovery, Lean
+        proofs, review, and the paper.
+      prompting_notes: >-
+        The model attribution is the maintainer's recollection. The original
+        paper identifies Codex. A per-call model log was unavailable.
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: "Later module migration, comparison statement, metadata and build checks."
+review:
+  status: self-assessed
+  notes: >-
+    The original verification applied to the original target. The new comparison
+    restates that target inline. The only intentional proof hole is the
+    Challenge declaration that Comparator is meant to check against the Solution.

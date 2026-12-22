@@ -8,7 +8,7 @@ Ethan Yang
 
 That is, $\delta(G)=o(n)$ along every sequence of such graphs with order tending to infinity. Edge-criticality means that deleting any edge lowers the chromatic number from four to three. [Original problem](https://www.erdosproblems.com/1032)
 
-**[Paper (PDF)](paper/Erdos-1032-Sparse-Coloring-Certificates.pdf) · [Lean formalization](Erdos1032.lean) · [Verification record](https://conjectures.io/results/e76a593e-d1f7-4946-b724-a86f2b8ec5f8)**
+**[Paper (PDF)](paper/Erdos-1032-Sparse-Coloring-Certificates.pdf) · [Lean formalization](Erdos1032.lean) · [Verification records](https://ethnyang.vercel.app/#yenolab)**
 
 ## Sparse certificates
 
@@ -26,13 +26,29 @@ In the illustrated case, two defaults impose unit literals $p$ and $q$ on a sati
 
 ## Formal verification
 
-[`Erdos1032.target`](Erdos1032.lean#L1939) proves the negation of [`FullOldProblems.ErdosCriticalMinimumDegree`](Statement.lean#L20), the exact proposition used in the Conjectures.io task. The platform verified the submitted proof with the Lean kernel and Comparator on 24 October 2026 and approved the result on 26 October 2026. [Publicly archived submission](https://conjectures.io/results/e76a593e-d1f7-4946-b724-a86f2b8ec5f8/solution/download)
+[`Erdos1032.target`](Erdos1032.lean) proves the negation of [`FullOldProblems.ErdosCriticalMinimumDegree`](Statement.lean), the exact proposition used in the Conjectures.io task. The platform verified the submitted proof with the Lean kernel and Comparator on 24 October 2026 and approved the result on 26 October 2026. [Saved verification records](https://ethnyang.vercel.app/#yenolab)
 
 The standalone project uses the same Lean and Mathlib pins as the production run. With [Elan](https://github.com/leanprover/elan) installed, run from the repository root.
 
 ```sh
 lake exe cache get
 lake build
+lake build Challenge
 ```
 
 The proof ends with `#print axioms Erdos1032.target`. The production report records the axiom closure `propext`, `Quot.sound`, and `Classical.choice`.
+
+## How the statements fit together
+
+[Challenge.lean](Challenge.lean) spells out the graph question using only Mathlib.
+[Solution.lean](Solution.lean) proves that exact statement using the original theorem.
+The deliberate placeholder in the challenge belongs to the comparison protocol.
+The proof builds independently of it.
+
+[Correspondence.lean](Correspondence.lean) checks the connection to the
+[Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1032.lean).
+Deleting an edge can save at most one color, since one endpoint could always be
+given a fresh color. Consequently a drop from four colors must be to three.
+The file also checks the translation from minimum degree and arbitrarily large
+orders to the pointwise degree bounds and quantifiers of the original proof.
+The argument works even without the additional vertex-criticality condition.

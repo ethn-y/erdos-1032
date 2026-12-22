@@ -1,5 +1,5 @@
 name = "erdos1032"
-defaultTargets = ["Erdos1032"]
+defaultTargets = ["Erdos1032", "Solution", "Correspondence"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,12 @@ name = "Statement"
 
 [[lean_lib]]
 name = "Erdos1032"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Correspondence"

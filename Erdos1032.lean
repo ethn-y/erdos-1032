@@ -1,4 +1,6 @@
-import Statement
+module
+
+public import Statement
 
 /-!
 # Sparse certificates for Erdős Problem 1032
@@ -1936,7 +1938,7 @@ theorem not_erdosCriticalMinimumDegree_of_sparse (C : ℕ → ℕ)
 end Replay
 
 /-! ### Erdős problem 1032 -/
-theorem target : ¬ FullOldProblems.ErdosCriticalMinimumDegree := by
+public theorem target : ¬ FullOldProblems.ErdosCriticalMinimumDegree := by
   apply Replay.not_erdosCriticalMinimumDegree_of_sparse Replay.Sparse.coefficient
   intro n G hdec d b hd hdegree hbudget hnon
   simpa only [Fintype.card_fin] using

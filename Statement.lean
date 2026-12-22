@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 The Formal Conjectures Authors.
 Licensed under the Apache License, Version 2.0. See licenses/Apache-2.0.txt.
@@ -6,7 +8,9 @@ The two definitions below are extracted from FullOldProblems.lean in the
 Conjectures.io audit patch pinned by verifier commit
 38533e8620a9da0cd66568d79b82e0041eef55e0.
 -/
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace FullOldProblems
 
